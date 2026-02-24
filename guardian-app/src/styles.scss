@@ -1,0 +1,120 @@
+/* ═══════════════════════════════════════════════════
+   GUARDIAN — Global Styles
+   Aesthetic: Military-tactical, dark ops, high contrast
+   Fonts: Orbitron (display) + Rajdhani (body)
+═══════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Palette */
+  --bg:          #080810;
+  --bg2:         #0e0e1a;
+  --surface:     #111120;
+  --surface2:    #181828;
+  --surface3:    #1f1f35;
+  --border:      #232338;
+  --border2:     #2e2e50;
+
+  /* Brand */
+  --red:         #ff1744;
+  --red-mid:     #d50032;
+  --red-dark:    #7a001c;
+  --red-glow:    rgba(255, 23, 68, 0.45);
+  --red-glow-lg: rgba(255, 23, 68, 0.18);
+  --amber:       #ffab00;
+  --green:       #00e676;
+  --cyan:        #00e5ff;
+
+  /* Text */
+  --text:        #e8eaf6;
+  --text-dim:    #8888aa;
+  --text-muted:  #44445a;
+
+  /* Fonts */
+  --font-display: 'Orbitron', monospace;
+  --font-body:    'Rajdhani', sans-serif;
+
+  /* Radii */
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tactical grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,23,68,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,23,68,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Vignette */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+input, select, textarea {
+  font-family: var(--font-body);
+  outline: none;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--red-dark); }
+
+/* Utility classes */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border-width: 0;
+}

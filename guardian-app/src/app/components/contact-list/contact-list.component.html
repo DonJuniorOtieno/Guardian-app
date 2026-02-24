@@ -1,0 +1,134 @@
+<!-- src/app/components/contact-list/contact-list.component.html -->
+<section class="contact-section">
+
+  <div class="section-header">
+    <div class="header-left">
+      <span class="header-icon">◈</span>
+      <h2 class="header-title">Emergency Contacts</h2>
+      <span class="header-badge">{{ contacts().length }}</span>
+    </div>
+    <button class="btn-add-open" (click)="openAdd()" [disabled]="showForm()">
+      + ADD
+    </button>
+  </div>
+
+  <!-- Add / Edit Form -->
+  <div class="form-panel" *ngIf="showForm()">
+    <div class="form-title">
+      {{ editingId() ? 'EDIT CONTACT' : 'NEW CONTACT' }}
+    </div>
+
+    <div class="form-error" *ngIf="formError()">
+      ⚠ {{ formError() }}
+    </div>
+
+    <div class="form-grid">
+      <label class="form-field">
+        <span class="form-label">Full Name *</span>
+        <input
+          class="form-input"
+          type="text"
+          [(ngModel)]="form.name"
+          placeholder="e.g. Jane Doe"
+          autocomplete="off"
+        />
+      </label>
+
+      <label class="form-field">
+        <span class="form-label">Phone Number *</span>
+        <input
+          class="form-input"
+          type="tel"
+          [(ngModel)]="form.phone"
+          placeholder="e.g. +1-555-0100"
+          autocomplete="off"
+        />
+      </label>
+
+      <label class="form-field">
+        <span class="form-label">Relationship</span>
+        <input
+          class="form-input"
+          type="text"
+          [(ngModel)]="form.relation"
+          placeholder="e.g. Mother, Friend"
+          autocomplete="off"
+        />
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-cancel" (click)="cancel()">Cancel</button>
+      <button class="btn-save" (click)="save()">
+        {{ editingId() ? 'Update' : 'Add Contact' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="contacts().length === 0 && !showForm()">
+    <div class="empty-icon">◇</div>
+    <p class="empty-text">No contacts added yet</p>
+    <p class="empty-sub">Add trusted people who will be alerted in an emergency</p>
+  </div>
+
+  <!-- Contact list -->
+  <ul class="contact-list" *ngIf="contacts().length > 0">
+    <li
+      class="contact-item"
+      *ngFor="let contact of contacts(); trackBy: trackById; let i = index"
+    >
+      <div class="contact-priority" [class.primary]="contact.priority === 1">
+        {{ priorityLabel(contact.priority) }}
+      </div>
+
+      <div class="contact-avatar">
+        {{ contact.name.charAt(0).toUpperCase() }}
+      </div>
+
+      <div class="contact-info">
+        <div class="contact-name">{{ contact.name }}</div>
+        <div class="contact-meta">
+          <span class="contact-phone">{{ contact.phone }}</span>
+          <span class="contact-dot" *ngIf="contact.relation">·</span>
+          <span class="contact-relation" *ngIf="contact.relation">{{ contact.relation }}</span>
+        </div>
+      </div>
+
+      <div class="contact-actions">
+        <button
+          class="action-btn call-btn"
+          (click)="callContact(contact.phone)"
+          title="Call {{ contact.name }}"
+          aria-label="Call {{ contact.name }}"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.29-1.29a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7a2 2 0 011.72 2.03z"/>
+          </svg>
+        </button>
+        <button
+          class="action-btn edit-btn"
+          (click)="openEdit(contact)"
+          title="Edit {{ contact.name }}"
+          aria-label="Edit {{ contact.name }}"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+        </button>
+        <button
+          class="action-btn delete-btn"
+          (click)="remove(contact.id, contact.name)"
+          title="Remove {{ contact.name }}"
+          aria-label="Remove {{ contact.name }}"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+          </svg>
+        </button>
+      </div>
+    </li>
+  </ul>
+
+</section>

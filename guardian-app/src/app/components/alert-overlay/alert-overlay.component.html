@@ -1,0 +1,79 @@
+<!-- src/app/components/alert-overlay/alert-overlay.component.html -->
+<div class="overlay" *ngIf="visible" role="alertdialog" aria-modal="true" aria-label="Emergency Alert Sent">
+
+  <!-- Sweep background -->
+  <div class="overlay-bg"></div>
+
+  <!-- Corner brackets -->
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="modal">
+    <!-- Status indicator -->
+    <div class="status-row">
+      <div class="status-dot"></div>
+      <span class="status-label">ALERT ACTIVE</span>
+      <span class="status-time">{{ formattedTime }}</span>
+    </div>
+
+    <!-- Main icon -->
+    <div class="alert-icon">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="38" stroke="rgba(255,23,68,0.3)" stroke-width="1.5"/>
+        <circle cx="40" cy="40" r="30" stroke="rgba(255,23,68,0.5)" stroke-width="1.5"/>
+        <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-size="32">🚨</text>
+      </svg>
+    </div>
+
+    <h1 class="modal-title">ALERT SENT</h1>
+
+    <p class="modal-sub" *ngIf="notifiedCount > 0; else noContacts">
+      <span class="highlight">{{ notifiedCount }}</span>
+      emergency contact{{ notifiedCount !== 1 ? 's' : '' }} notified
+    </p>
+    <ng-template #noContacts>
+      <p class="modal-sub warn">No contacts configured — call 911 now</p>
+    </ng-template>
+
+    <!-- Location row -->
+    <div class="location-row" *ngIf="mapsUrl; else noLocation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="loc-icon">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <a [href]="mapsUrl" target="_blank" class="loc-link">Location shared</a>
+    </div>
+    <ng-template #noLocation>
+      <div class="location-row no-loc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="loc-icon">
+          <line x1="1" y1="1" x2="23" y2="23"/>
+          <path d="M10.584 10.587a2 2 0 002.828 2.83M9.363 5.365A9 9 0 0121 10c0 2.09-.7 4.02-1.87 5.572M6.271 6.27C4.87 7.7 4 9.75 4 12c0 1.8.617 3.464 1.646 4.8"/>
+          <path d="M12 21s-9-6-9-13c0-.1.002-.198.006-.296"/>
+        </svg>
+        <span>Location unavailable</span>
+      </div>
+    </ng-template>
+
+    <!-- Countdown bar -->
+    <div class="countdown-wrap" *ngIf="countdown() > 0">
+      <div class="countdown-bar" [style.width.%]="(countdown() / 30) * 100"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="modal-actions">
+      <a class="btn-call" href="tel:911" aria-label="Call 911">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.018 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.29-1.29a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+        </svg>
+        Call 911
+      </a>
+      <button class="btn-dismiss" (click)="dismiss()">
+        Dismiss
+      </button>
+    </div>
+
+    <p class="modal-note">Keep this app open. Help is on the way.</p>
+  </div>
+</div>

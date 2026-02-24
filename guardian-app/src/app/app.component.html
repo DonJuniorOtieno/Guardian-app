@@ -1,0 +1,119 @@
+<!-- src/app/app.component.html -->
+<div class="app-shell">
+
+  <!-- Alert Overlay -->
+  <app-alert-overlay
+    [visible]="overlayVisible()"
+    [alertEvent]="lastAlertEvent()"
+    (dismissed)="onOverlayDismissed()">
+  </app-alert-overlay>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-mark">◈</div>
+      <div class="brand-text">
+        <span class="brand-name">GUARDIAN</span>
+        <span class="brand-sub">Emergency Alert System</span>
+      </div>
+    </div>
+    <div class="header-status">
+      <div class="status-indicator" [class.has-contacts]="contactCount() > 0"></div>
+      <span class="status-text">
+        {{ contactCount() > 0 ? contactCount() + ' contact' + (contactCount() > 1 ? 's' : '') : 'No contacts' }}
+      </span>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="app-main">
+
+    <!-- SOS Section -->
+    <section class="sos-section">
+      <app-sos-button (alertTriggered)="onAlertTriggered()"></app-sos-button>
+
+      <!-- Status Banner -->
+      <div
+        class="status-banner"
+        *ngIf="statusMsg()"
+        [class.ok]="statusMsg()!.type === 'ok'"
+        [class.err]="statusMsg()!.type === 'err'"
+        [class.info]="statusMsg()!.type === 'info'"
+      >
+        {{ statusMsg()!.text }}
+      </div>
+
+      <!-- Warning if no contacts -->
+      <div class="no-contact-warning" *ngIf="contactCount() === 0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/>
+        </svg>
+        Add emergency contacts before an emergency occurs
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="section-divider">
+      <div class="divider-line"></div>
+      <div class="divider-tabs">
+        <button
+          class="div-tab"
+          [class.active]="activeTab() === 'contacts'"
+          (click)="setTab('contacts')"
+        >CONTACTS</button>
+        <button
+          class="div-tab"
+          [class.active]="activeTab() === 'history'"
+          (click)="setTab('history')"
+        >HISTORY</button>
+      </div>
+      <div class="divider-line"></div>
+    </div>
+
+    <!-- Contacts tab -->
+    <section class="panel" *ngIf="activeTab() === 'contacts'">
+      <div class="panel-card">
+        <app-contact-list></app-contact-list>
+      </div>
+    </section>
+
+    <!-- History tab -->
+    <section class="panel" *ngIf="activeTab() === 'history'">
+      <div class="panel-card">
+        <div class="history-header">
+          <span class="history-icon">◈</span>
+          <span class="history-title">Alert History</span>
+          <span class="header-badge">{{ alerts().length }}</span>
+        </div>
+
+        <div class="empty-state" *ngIf="alerts().length === 0">
+          <div class="empty-icon">◇</div>
+          <p class="empty-text">No alerts triggered yet</p>
+        </div>
+
+        <ul class="history-list" *ngIf="alerts().length > 0">
+          <li class="history-item" *ngFor="let a of alerts()">
+            <div class="history-dot" [class.sent]="a.status === 'sent'" [class.failed]="a.status === 'failed'"></div>
+            <div class="history-info">
+              <div class="history-time">{{ formatDate(a.triggeredAt) }}</div>
+              <div class="history-meta">
+                <span class="history-tag" [class.sent]="a.status === 'sent'" [class.failed]="a.status === 'failed'">
+                  {{ a.status.toUpperCase() }}
+                </span>
+                <span class="history-contacts">{{ a.contactsNotified.length }} notified</span>
+                <span class="history-loc" *ngIf="a.latitude">· GPS ✓</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    GUARDIAN v1.0 &nbsp;·&nbsp; For Emergencies Only &nbsp;·&nbsp; Always call 911
+  </footer>
+
+</div>
